@@ -1,0 +1,121 @@
+<svg width="100%" viewBox="0 0 680 1000" role="img" xmlns="http://www.w3.org/2000/svg">
+  <title>Distributed web infrastructure — 3 servers</title>
+  <desc>Three distinct servers: Server 1 is HAProxy load balancer, Server 2 has Nginx/app/MySQL Primary, Server 3 has Nginx/app/MySQL Replica.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: sans-serif; fill: #1a1a1a; }
+      .th  { font-size: 14px; font-weight: 500; }
+      .ts  { font-size: 12px; font-weight: 400; fill: #555; }
+      .arr { stroke: #888; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+
+  <!-- USER -->
+  <rect x="240" y="20" width="200" height="44" rx="8" fill="#E6F1FB" stroke="#185FA5" stroke-width="0.5"/>
+  <text class="th" x="340" y="42" text-anchor="middle" dominant-baseline="central">User's browser</text>
+
+  <line x1="340" y1="64" x2="340" y2="106" class="arr" marker-end="url(#arrow)"/>
+
+  <!-- SERVER 1 — HAProxy -->
+  <rect x="160" y="108" width="360" height="90" rx="12" fill="none" stroke="#888" stroke-width="0.5" stroke-dasharray="5 3"/>
+  <text class="ts" x="340" y="126" text-anchor="middle" dominant-baseline="central">Server 1</text>
+  <rect x="180" y="134" width="320" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="th" x="340" y="154" text-anchor="middle" dominant-baseline="central">HAProxy (load balancer)</text>
+  <text class="ts" x="340" y="172" text-anchor="middle" dominant-baseline="central">Round-robin — active-active</text>
+
+  <!-- Arrows LB to S2 and S3 -->
+  <path d="M240 198 L240 228 L175 228 L175 268" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <path d="M440 198 L440 228 L505 228 L505 268" fill="none" stroke="#888" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- SERVER 2 -->
+  <rect x="46" y="270" width="258" height="350" rx="12" fill="none" stroke="#888" stroke-width="0.5" stroke-dasharray="5 3"/>
+  <text class="ts" x="175" y="288" text-anchor="middle" dominant-baseline="central">Server 2</text>
+
+  <rect x="66" y="296" width="218" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="th" x="175" y="318" text-anchor="middle" dominant-baseline="central">Nginx (web server)</text>
+
+  <line x1="175" y1="340" x2="175" y2="364" class="arr" marker-end="url(#arrow)"/>
+
+  <rect x="66" y="366" width="218" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text class="th" x="175" y="388" text-anchor="middle" dominant-baseline="central">Application server</text>
+
+  <line x1="140" y1="410" x2="110" y2="440" class="arr" marker-end="url(#arrow)"/>
+  <line x1="210" y1="410" x2="240" y2="440" class="arr" marker-end="url(#arrow)"/>
+
+  <rect x="66" y="442" width="110" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text class="th" x="121" y="464" text-anchor="middle" dominant-baseline="central">App files</text>
+
+  <rect x="192" y="442" width="96" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="th" x="240" y="462" text-anchor="middle" dominant-baseline="central">MySQL</text>
+  <text class="ts" x="240" y="480" text-anchor="middle" dominant-baseline="central">Primary</text>
+
+  <!-- SERVER 3 -->
+  <rect x="376" y="270" width="258" height="350" rx="12" fill="none" stroke="#888" stroke-width="0.5" stroke-dasharray="5 3"/>
+  <text class="ts" x="505" y="288" text-anchor="middle" dominant-baseline="central">Server 3</text>
+
+  <rect x="396" y="296" width="218" height="44" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="th" x="505" y="318" text-anchor="middle" dominant-baseline="central">Nginx (web server)</text>
+
+  <line x1="505" y1="340" x2="505" y2="364" class="arr" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="366" width="218" height="44" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text class="th" x="505" y="388" text-anchor="middle" dominant-baseline="central">Application server</text>
+
+  <line x1="470" y1="410" x2="440" y2="440" class="arr" marker-end="url(#arrow)"/>
+  <line x1="540" y1="410" x2="570" y2="440" class="arr" marker-end="url(#arrow)"/>
+
+  <rect x="396" y="442" width="110" height="44" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text class="th" x="451" y="464" text-anchor="middle" dominant-baseline="central">App files</text>
+
+  <rect x="522" y="442" width="96" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="th" x="570" y="462" text-anchor="middle" dominant-baseline="central">MySQL</text>
+  <text class="ts" x="570" y="480" text-anchor="middle" dominant-baseline="central">Replica</text>
+
+  <!-- Replication arrow -->
+  <path d="M240 498 L240 534 L570 534 L570 498" fill="none" stroke="#854F0B" stroke-width="1" stroke-dasharray="5 3" marker-end="url(#arrow)"/>
+  <text class="ts" x="405" y="526" text-anchor="middle" dominant-baseline="central">async replication</text>
+
+  <!-- HTTP return arrow -->
+  <path d="M46 360 L28 360 L28 42 L238 42" fill="none" stroke="#aaa" stroke-width="1" marker-end="url(#arrow)"/>
+  <text class="ts" x="18" y="210" text-anchor="middle" dominant-baseline="central" transform="rotate(-90,18,210)">HTTP response</text>
+
+  <!-- ISSUES -->
+  <rect x="46" y="552" width="588" height="420" rx="12" fill="none" stroke="#E24B4A" stroke-width="0.5" stroke-dasharray="4 3"/>
+  <text class="th" x="340" y="575" text-anchor="middle" dominant-baseline="central">Known issues</text>
+
+  <rect x="66" y="590" width="174" height="56" rx="8" fill="#FCEBEB" stroke="#A32D2D" stroke-width="0.5"/>
+  <text class="th" x="153" y="610" text-anchor="middle" dominant-baseline="central" fill="#791F1F">SPOF</text>
+  <text class="ts" x="153" y="628" text-anchor="middle" dominant-baseline="central">Server 1 (HAProxy)</text>
+
+  <rect x="66" y="666" width="174" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+  <text class="th" x="153" y="686" text-anchor="middle" dominant-baseline="central" fill="#712B13">No firewall</text>
+  <text class="ts" x="153" y="704" text-anchor="middle" dominant-baseline="central">All ports exposed</text>
+
+  <rect x="66" y="742" width="174" height="56" rx="8" fill="#FAECE7" stroke="#993C1D" stroke-width="0.5"/>
+  <text class="th" x="153" y="762" text-anchor="middle" dominant-baseline="central" fill="#712B13">No HTTPS</text>
+  <text class="ts" x="153" y="780" text-anchor="middle" dominant-baseline="central">Traffic unencrypted</text>
+
+  <rect x="66" y="818" width="174" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="th" x="153" y="838" text-anchor="middle" dominant-baseline="central" fill="#633806">No monitoring</text>
+  <text class="ts" x="153" y="856" text-anchor="middle" dominant-baseline="central">No alerting on failures</text>
+
+  <rect x="290" y="590" width="314" height="56" rx="8" fill="#E1F5EE" stroke="#0F6E56" stroke-width="0.5"/>
+  <text class="th" x="447" y="610" text-anchor="middle" dominant-baseline="central" fill="#085041">Active-active</text>
+  <text class="ts" x="447" y="628" text-anchor="middle" dominant-baseline="central">Both servers handle live traffic</text>
+
+  <rect x="290" y="666" width="314" height="56" rx="8" fill="#EEEDFE" stroke="#534AB7" stroke-width="0.5"/>
+  <text class="th" x="447" y="686" text-anchor="middle" dominant-baseline="central" fill="#3C3489">Round-robin</text>
+  <text class="ts" x="447" y="704" text-anchor="middle" dominant-baseline="central">Each request alternates S2/S3</text>
+
+  <rect x="290" y="742" width="314" height="56" rx="8" fill="#FAEEDA" stroke="#854F0B" stroke-width="0.5"/>
+  <text class="th" x="447" y="762" text-anchor="middle" dominant-baseline="central" fill="#633806">Primary-replica cluster</text>
+  <text class="ts" x="447" y="780" text-anchor="middle" dominant-baseline="central">Primary: writes — Replica: reads</text>
+
+  <rect x="290" y="818" width="314" height="56" rx="8" fill="#F1EFE8" stroke="#5F5E5A" stroke-width="0.5"/>
+  <text class="th" x="447" y="838" text-anchor="middle" dominant-baseline="central" fill="#444441">Why these additions?</text>
+  <text class="ts" x="447" y="856" text-anchor="middle" dominant-baseline="central">Redundancy, throughput, HA</text>
+
+</svg>
